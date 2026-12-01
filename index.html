@@ -31,11 +31,12 @@ a{color:inherit}
 .hero-logo{position:relative;margin-top:26px;display:flex;gap:5px;padding:10px}
 .hero-logo span{width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px #fff}
 .hero-body{position:relative;width:100%;max-width:1100px;padding:24px 24px 130px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
-.flank{margin:0;width:100%;max-width:640px;display:flex;justify-content:space-between;gap:24px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-.hero h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.4vw,30px)}
+.flank{margin:0;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.hero h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,18px)}
 .h1-main{font-weight:700;font-size:clamp(54px,8.4vw,124px);line-height:.92;letter-spacing:-.04em;text-shadow:0 6px 30px rgba(0,0,0,.3)}
-.h1-sub{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px clamp(12px,2vw,26px);font-weight:400;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.02em;color:var(--sky)}
-.h1-sub .dots span{width:12px;height:12px}
+.h1-sub{font-weight:400;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.02em;color:var(--sky)}
+.rotate{display:inline-block;white-space:nowrap;vertical-align:bottom;transition:opacity .5s ease,transform .5s ease,width .5s ease}
+.rotate.out{opacity:0;transform:translateY(.18em)}
 .hero-lede{margin:0;max-width:580px;font-size:clamp(16px,1.4vw,20px);line-height:1.55;color:rgba(255,255,255,.88)}
 .video{width:100%;max-width:900px;margin-top:clamp(8px,1.5vw,20px);border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
 .video-frame{position:relative;aspect-ratio:16/9}
@@ -133,10 +134,10 @@ footer nav a:hover{text-decoration:underline}
   <span class="hero-shade" aria-hidden="true"></span>
   <a class="hero-logo" href="#top" aria-label="5 Circles home"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span><span class="d5"></span></a>
   <div class="hero-body">
-    <p class="flank"><span>An Antioch</span><span>Movement Resource</span></p>
-    <h1>
+    <p class="flank">An Antioch Movement Resource</p>
+    <h1 aria-label="The 5 Circles of a Healthy Church">
       <span class="h1-main">The 5 Circles</span>
-      <span class="h1-sub"><span>of a Healthy</span><span class="dots" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span><span class="d5"></span></span><span>Church</span></span>
+      <span class="h1-sub" aria-hidden="true">of a <span class="rotate" id="rotate">Healthy</span> Church</span>
     </h1>
     <p class="hero-lede">A biblically based, time-tested framework for leaders who want to make disciples and plant churches marked by a passion for Jesus and His purposes on the earth.</p>
     <div class="video" id="vision">
@@ -372,6 +373,23 @@ footer nav a:hover{text-decoration:underline}
   </div>
 </footer>
 
+<script>
+(function(){
+  var el=document.getElementById('rotate');
+  if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var words=['Healthy','Holy','Passionate','Pure','Loving'],i=0;
+  setInterval(function(){
+    el.classList.add('out');
+    setTimeout(function(){
+      var from=el.offsetWidth;
+      i=(i+1)%words.length;el.textContent=words[i];
+      el.style.width='auto';var to=el.offsetWidth;
+      el.style.width=from+'px';el.offsetWidth;el.style.width=to+'px';
+      setTimeout(function(){el.classList.remove('out')},250);
+    },500);
+  },2800);
+})();
+</script>
 <script>
 (function () {
   var track = document.getElementById('track');
